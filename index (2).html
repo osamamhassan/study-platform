@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة المذاكرة</title>
+<meta name="claude:search" content="منصة مذاكرة بالعربي لأي طالب: بتضيف موادك وتقسمها لفصول وتعلّم اللي خلصته، وصفحة تقدم برسم بياني، وخطة مذاكرة بالتواريخ، وملاحظات، ونسخة احتياطية، ومؤقت بومودورو، وكروت مراجعة (فلاش كاردز) تضيف عليها أسئلتك وأجوبتك، وقائمة مهام مع شريط تقدم. البيانات بتتحفظ في المتصفح. شكلها بسيط وهادي بألوان بنفسجية.">
+<style>
+:root{--bg:#f3f1fb;--fg:#241c4a;--card:#fff;--ac:#6c4cf0;--mut:#7a7399;--bd:#e0dcf3;--ok:#2fa866;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112a;--fg:#ece9ff;--card:#201b40;--ac:#9a82ff;--mut:#9d97c4;--bd:#342d63;--ok:#4cd08a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14112a;--fg:#ece9ff;--card:#201b40;--ac:#9a82ff;--mut:#9d97c4;--bd:#342d63;--ok:#4cd08a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 14px;text-align:center}
+nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;border:1px solid var(--bd)}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff}
+section{display:none;margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+section.on{display:block}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+button.g{background:none;color:var(--fg);border:1px solid var(--bd);border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+input,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.big{font-size:64px;font-weight:700;text-align:center;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:6px 0}
+.mut{color:var(--mut);text-align:center;font-size:14px}
+.fc{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;line-height:1.7;border:2px dashed var(--ac);border-radius:14px;padding:18px;cursor:pointer;margin:12px 0}
+.fc.a{background:var(--ac);color:#fff;border-style:solid}
+.t{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.t input{width:auto;margin:0}.t span{flex:1}.t.d span{text-decoration:line-through;color:var(--mut)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px}
+.bar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+nav{overflow-x:auto}nav button{font-size:12.5px;padding:10px 12px;flex:1 0 auto;white-space:nowrap}
+section h3{font-size:16px;margin:18px 0 6px}
+.sb{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:12px}.sh{display:flex;align-items:center;gap:8px}.sh b{flex:1}
+.hr{display:flex;align-items:center;gap:8px;margin:8px 0}.hr span{width:90px;font-size:14px}.hr .bar{flex:1;margin:0}.hr b{width:42px;font-size:13px}
+.wk{display:flex;gap:6px;height:150px;align-items:stretch}.wc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.wc i{display:block;width:100%;background:var(--ac);border-radius:6px 6px 0 0;min-height:3px}.wc small,.wc em{font-size:12px;font-style:normal;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>📚 منصة المذاكرة</h1>
+<nav id="nav"><button class="on" data-t="s">📘 المواد</button><button data-t="g">📊 التقدم</button><button data-t="pl">📅 الخطة</button><button data-t="nt">📝 ملاحظات</button><button data-t="p">⏱ المؤقت</button><button data-t="c">🗂 الكروت</button><button data-t="k">✅ المهام</button></nav>
+
+<section id="s" class="on">
+ <div style="display:flex;gap:8px"><input id="si" placeholder="اسم المادة (مثلاً: كيمياء)" style="margin:0"><button class="b" id="sadd">+ مادة</button></div>
+ <div id="sl2"></div>
+</section>
+
+<section id="g">
+ <div class="big" id="gp" style="font-size:48px">0%</div>
+ <div class="mut" id="gt"></div>
+ <h3>الفصول في كل مادة</h3><div id="gs"></div>
+ <h3>السكاشن في كل مادة</h3><div id="gx"></div>
+ <h3>جلسات التركيز آخر ٧ أيام</h3><div class="wk" id="gw"></div>
+ <h3>💾 نسخة احتياطية</h3>
+ <div class="row" style="justify-content:flex-start"><button class="g" id="bx">تحميل نسخة</button><button class="g" id="bi">استرجاع من ملف</button><input type="file" id="bf" accept=".json,application/json" hidden></div>
+ <div class="mut" id="bm"></div>
+</section>
+
+<section id="pl">
+ <input id="pd" type="date">
+ <input id="ps" list="dl" placeholder="المادة (اختياري)">
+ <input id="pt" placeholder="إيه المطلوب؟ (مثلاً: مراجعة الفصل ٢ وحل سكشن ٣)">
+ <button class="b" id="padd">أضف للخطة</button>
+ <div id="pbox"></div>
+</section>
+
+<section id="nt">
+ <input id="ns" list="dl" placeholder="المادة (اختياري)">
+ <input id="nti" placeholder="عنوان الملاحظة">
+ <textarea id="nb" rows="3" placeholder="اكتب ملاحظتك..."></textarea>
+ <button class="b" id="nadd">أضف ملاحظة</button>
+ <input id="nq" placeholder="🔍 ابحث في الملاحظات" style="margin-top:14px">
+ <div id="nbox"></div>
+</section>
+
+<section id="p">
+ <div class="mut" id="mode">وقت تركيز</div>
+ <div class="big" id="tm">25:00</div>
+ <div class="mut" id="ses"></div>
+ <div class="row"><button class="b" id="go">ابدأ</button><button class="g" id="rs">إعادة</button></div>
+ <div class="row"><button class="g" data-m="25">تركيز ٢٥</button><button class="g" data-m="5">راحة ٥</button><button class="g" data-m="15">راحة طويلة ١٥</button></div>
+</section>
+
+<section id="c">
+ <input id="cs" list="dl" placeholder="المادة (اختار من موادك أو اكتب)"><datalist id="dl"></datalist>
+ <textarea id="cq" rows="2" placeholder="السؤال"></textarea>
+ <textarea id="ca" rows="2" placeholder="الإجابة"></textarea>
+ <button class="b" id="cadd">أضف كارت</button>
+ <div id="cbox"></div>
+</section>
+
+<section id="k">
+ <div class="mut" id="kp"></div>
+ <div class="bar"><i id="kb"></i></div>
+ <div style="display:flex;gap:8px"><input id="ki" placeholder="مهمة جديدة (مثلاً: مراجعة الفصل ٣)" style="margin:0"><button class="b" id="kadd">+</button></div>
+ <div id="kl"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// تبويبات
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button,section').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
+});
+
+// المؤقت
+let secs=1500,left=1500,run=null,done=ld('sp_done',{});
+const today=new Date().toISOString().slice(0,10);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function showT(){$('#tm').textContent=fmt(left);document.title=(run?fmt(left)+' · ':'')+'منصة المذاكرة';$('#ses').textContent='جلسات تركيز النهارده: '+(done[today]||0)}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+1)}catch(e){}}
+function tick(){
+  left--;
+  if(left<=0){clearInterval(run);run=null;left=0;beep();
+    if(secs===1500){done[today]=(done[today]||0)+1;sv('sp_done',done);drawG()}
+    $('#go').textContent='ابدأ';$('#mode').textContent='خلصت! 🎉'}
+  showT();
+}
+$('#go').onclick=()=>{
+  if(run){clearInterval(run);run=null;$('#go').textContent='كمّل'}
+  else{if(left<=0)left=secs;run=setInterval(tick,1000);$('#go').textContent='إيقاف مؤقت'}
+  showT();
+};
+$('#rs').onclick=()=>{clearInterval(run);run=null;left=secs;$('#go').textContent='ابدأ';showT()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  clearInterval(run);run=null;secs=left=+b.dataset.m*60;
+  $('#mode').textContent=secs===1500?'وقت تركيز':'وقت راحة';$('#go').textContent='ابدأ';showT();
+});
+
+// الكروت
+let cards=ld('sp_cards',[]),ci=0,flip=false;
+function drawC(){
+  const b=$('#cbox');
+  if(!cards.length){b.innerHTML='<p class="mut">لسه مفيش كروت. أضف أول كارت فوق 👆</p>';return}
+  if(ci>=cards.length)ci=0;
+  const c=cards[ci];
+  b.innerHTML='<p class="mut">'+(c.s?esc(c.s)+' · ':'')+(ci+1)+' / '+cards.length+'</p>'+
+   '<div class="fc'+(flip?' a':'')+'" id="fc">'+esc(flip?c.a:c.q)+'</div>'+
+   '<p class="mut">اضغط على الكارت عشان تشوف '+(flip?'السؤال':'الإجابة')+'</p>'+
+   '<div class="row"><button class="g" id="pv">السابق</button><button class="g" id="nx">التالي</button><button class="g" id="sh">🔀 خلط</button><button class="g" id="dl">🗑 حذف</button></div>';
+  $('#fc').onclick=()=>{flip=!flip;drawC()};
+  $('#nx').onclick=()=>{ci=(ci+1)%cards.length;flip=false;drawC()};
+  $('#pv').onclick=()=>{ci=(ci-1+cards.length)%cards.length;flip=false;drawC()};
+  $('#sh').onclick=()=>{cards.sort(()=>Math.random()-.5);ci=0;flip=false;sv('sp_cards',cards);drawC()};
+  $('#dl').onclick=()=>{cards.splice(ci,1);sv('sp_cards',cards);flip=false;drawC()};
+}
+$('#cadd').onclick=()=>{
+  const q=$('#cq').value.trim(),a=$('#ca').value.trim();
+  if(!q||!a)return;
+  cards.push({s:$('#cs').value.trim(),q,a});sv('sp_cards',cards);
+  $('#cq').value=$('#ca').value='';ci=cards.length-1;flip=false;drawC();
+};
+
+// المهام
+let tasks=ld('sp_tasks',[]);
+function drawK(){
+  const d=tasks.filter(t=>t.d).length;
+  $('#kp').textContent=tasks.length?('خلصت '+d+' من '+tasks.length+' مهمة'):'مفيش مهام لسه';
+  $('#kb').style.width=(tasks.length?d/tasks.length*100:0)+'%';
+  $('#kl').innerHTML=tasks.map((t,i)=>'<div class="t'+(t.d?' d':'')+'"><input type="checkbox" data-i="'+i+'"'+(t.d?' checked':'')+'><span>'+esc(t.x)+'</span><button class="x" data-r="'+i+'">✕</button></div>').join('');
+  document.querySelectorAll('[data-i]').forEach(e=>e.onchange=()=>{tasks[+e.dataset.i].d=e.checked;sv('sp_tasks',tasks);drawK()});
+  document.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>{tasks.splice(+e.dataset.r,1);sv('sp_tasks',tasks);drawK()});
+}
+function addK(){const v=$('#ki').value.trim();if(!v)return;tasks.push({x:v,d:false});sv('sp_tasks',tasks);$('#ki').value='';drawK()}
+$('#kadd').onclick=addK;$('#ki').onkeydown=e=>{if(e.key==='Enter')addK()};
+
+// المواد والفصول
+let subj=ld('sp_subj',[]);
+const pct=s=>s.ch.length?Math.round(s.ch.filter(c=>c.d).length/s.ch.length*100):0;
+function saveS(){sv('sp_subj',subj);drawS();drawG();$('#dl').innerHTML=subj.map(s=>'<option value="'+esc(s.n)+'">').join('')}
+function addCh(i){const e=document.querySelector('[data-ci="'+i+'"]'),v=e.value.trim();if(!v)return;subj[i].ch.push({t:v,d:false});saveS()}
+function addSec(i){const e=document.querySelector('[data-si="'+i+'"]'),v=e.value.trim();if(!v)return;(subj[i].sec=subj[i].sec||[]).push({t:v,d:false});saveS()}
+function drawS(){
+  $('#sl2').innerHTML=subj.length?subj.map((s,i)=>{
+    const d=s.ch.filter(c=>c.d).length,sec=s.sec||[],sd=sec.filter(c=>c.d).length;
+    return '<div class="sb"><div class="sh"><b>'+esc(s.n)+'</b><span class="mut">'+d+' / '+s.ch.length+' فصل · '+pct(s)+'%</span><button class="x" data-ds="'+i+'">🗑</button></div><div class="bar"><i style="width:'+pct(s)+'%"></i></div>'+
+    s.ch.map((c,j)=>'<div class="t'+(c.d?' d':'')+'"><input type="checkbox" data-c="'+i+','+j+'"'+(c.d?' checked':'')+'><span>'+esc(c.t)+'</span><button class="x" data-dc="'+i+','+j+'">✕</button></div>').join('')+
+    '<div style="display:flex;gap:8px;margin-top:8px"><input placeholder="اسم الفصل" data-ci="'+i+'" style="margin:0"><button class="g" data-ac="'+i+'">+ فصل</button></div>'+
+    '<div class="sh" style="margin-top:18px"><b>🧪 السكاشن</b><span class="mut">'+sd+' / '+sec.length+'</span></div><div class="bar"><i style="width:'+(sec.length?Math.round(sd/sec.length*100):0)+'%"></i></div>'+
+    sec.map((c,j)=>'<div class="t'+(c.d?' d':'')+'"><input type="checkbox" data-sc="'+i+','+j+'"'+(c.d?' checked':'')+'><span>'+esc(c.t)+'</span><button class="x" data-ds2="'+i+','+j+'">✕</button></div>').join('')+
+    '<div style="display:flex;gap:8px;margin-top:8px"><input placeholder="اسم السكشن" data-si="'+i+'" style="margin:0"><button class="g" data-as="'+i+'">+ سكشن</button></div></div>';
+  }).join(''):'<p class="mut">ضيف أول مادة ليك فوق 👆 وبعدها قسمها لفصول، وعلّم على كل فصل لما تخلص مذاكرته.</p>';
+  document.querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{const [i,j]=e.dataset.c.split(',').map(Number);subj[i].ch[j].d=e.checked;saveS()});
+  document.querySelectorAll('[data-dc]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.dc.split(',').map(Number);subj[i].ch.splice(j,1);saveS()});
+  document.querySelectorAll('[data-ds]').forEach(e=>e.onclick=()=>{if(e.dataset.sure){subj.splice(+e.dataset.ds,1);saveS()}else{e.dataset.sure=1;e.textContent='متأكد؟'}});
+  document.querySelectorAll('[data-ac]').forEach(e=>e.onclick=()=>addCh(+e.dataset.ac));
+  document.querySelectorAll('[data-ci]').forEach(e=>e.onkeydown=ev=>{if(ev.key==='Enter')addCh(+e.dataset.ci)});
+  document.querySelectorAll('[data-sc]').forEach(e=>e.onchange=()=>{const [i,j]=e.dataset.sc.split(',').map(Number);subj[i].sec[j].d=e.checked;saveS()});
+  document.querySelectorAll('[data-ds2]').forEach(e=>e.onclick=()=>{const [i,j]=e.dataset.ds2.split(',').map(Number);subj[i].sec.splice(j,1);saveS()});
+  document.querySelectorAll('[data-as]').forEach(e=>e.onclick=()=>addSec(+e.dataset.as));
+  document.querySelectorAll('[data-si]').forEach(e=>e.onkeydown=ev=>{if(ev.key==='Enter')addSec(+e.dataset.si)});
+}
+function drawG(){
+  const tot=subj.reduce((a,s)=>a+s.ch.length,0),dn=subj.reduce((a,s)=>a+s.ch.filter(c=>c.d).length,0);
+  $('#gp').textContent=(tot?Math.round(dn/tot*100):0)+'%';
+  $('#gt').textContent=tot?('خلصت '+dn+' فصل من '+tot+' · سكاشن: '+subj.reduce((a,s)=>a+(s.sec||[]).filter(c=>c.d).length,0)+' من '+subj.reduce((a,s)=>a+(s.sec||[]).length,0)):'ضيف مواد وفصول من تبويب المواد وتقدمك هيظهر هنا';
+  $('#gs').innerHTML=subj.length?subj.map(s=>'<div class="hr"><span>'+esc(s.n)+'</span><div class="bar"><i style="width:'+pct(s)+'%"></i></div><b>'+pct(s)+'%</b></div>').join(''):'<p class="mut">مفيش مواد لسه</p>';
+  $('#gx').innerHTML=subj.filter(s=>(s.sec||[]).length).map(s=>{const a=s.sec,p=Math.round(a.filter(c=>c.d).length/a.length*100);return '<div class="hr"><span>'+esc(s.n)+'</span><div class="bar"><i style="width:'+p+'%"></i></div><b>'+p+'%</b></div>'}).join('')||'<p class="mut">لسه مفيش سكاشن</p>';
+  const days=[];for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);days.push(d.toISOString().slice(0,10))}
+  const mx=Math.max(1,...days.map(d=>done[d]||0));
+  $('#gw').innerHTML=days.map(d=>'<div class="wc"><small>'+(done[d]||0)+'</small><i style="height:'+((done[d]||0)/mx*70)+'%"></i><em>'+new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short'})+'</em></div>').join('');
+}
+function addS(){const v=$('#si').value.trim();if(!v)return;subj.push({n:v,ch:[]});$('#si').value='';saveS()}
+$('#sadd').onclick=addS;$('#si').onkeydown=e=>{if(e.key==='Enter')addS()};
+
+// الخطة
+let plan=ld('sp_plan',[]);
+const tdy=()=>new Date().toISOString().slice(0,10);
+function savePl(){sv('sp_plan',plan);drawPl()}
+function drawPl(){
+  if(!plan.length){$('#pbox').innerHTML='<p class="mut">الخطة فاضية. اختار يوم وضيف اللي هتذاكره.</p>';return}
+  const t0=tdy(),ds=[...new Set(plan.map(p=>p.d))].sort();
+  $('#pbox').innerHTML=ds.map(d=>{
+    const late=d<t0&&plan.some(p=>p.d===d&&!p.k);
+    return '<h3'+(late?' style="color:#e0556b"':'')+'>'+(d===t0?'النهارده':d<t0?'فات · '+d:d)+'</h3>'+plan.map((p,i)=>p.d!==d?'':'<div class="t'+(p.k?' d':'')+'"><input type="checkbox" data-pk="'+i+'"'+(p.k?' checked':'')+'><span>'+(p.s?'<b>'+esc(p.s)+'</b> · ':'')+esc(p.t)+'</span><button class="x" data-pd="'+i+'">✕</button></div>').join('');
+  }).join('');
+  document.querySelectorAll('[data-pk]').forEach(e=>e.onchange=()=>{plan[+e.dataset.pk].k=e.checked;savePl()});
+  document.querySelectorAll('[data-pd]').forEach(e=>e.onclick=()=>{plan.splice(+e.dataset.pd,1);savePl()});
+}
+$('#pd').value=tdy();
+$('#padd').onclick=()=>{const t=$('#pt').value.trim();if(!t)return;plan.push({d:$('#pd').value||tdy(),s:$('#ps').value.trim(),t,k:false});$('#pt').value='';savePl()};
+
+// الملاحظات
+let notes=ld('sp_notes',[]);
+function drawN(){
+  const q=$('#nq').value.trim().toLowerCase();
+  const list=notes.map((n,i)=>({n,i})).filter(({n})=>!q||(n.t+' '+n.s+' '+n.b).toLowerCase().includes(q));
+  $('#nbox').innerHTML=list.length?list.map(({n,i})=>'<div class="sb"><div class="sh"><b>'+esc(n.t||'بدون عنوان')+'</b><span class="mut">'+esc(n.s||'')+'</span><button class="x" data-nd="'+i+'">🗑</button></div><textarea data-nb="'+i+'" rows="4" style="margin:8px 0 0">'+esc(n.b)+'</textarea></div>').join(''):'<p class="mut">'+(notes.length?'مفيش نتايج':'لسه مفيش ملاحظات')+'</p>';
+  document.querySelectorAll('[data-nb]').forEach(e=>e.oninput=()=>{notes[+e.dataset.nb].b=e.value;sv('sp_notes',notes)});
+  document.querySelectorAll('[data-nd]').forEach(e=>e.onclick=()=>{if(e.dataset.sure){notes.splice(+e.dataset.nd,1);sv('sp_notes',notes);drawN()}else{e.dataset.sure=1;e.textContent='متأكد؟'}});
+}
+$('#nq').oninput=drawN;
+$('#nadd').onclick=()=>{const t=$('#nti').value.trim(),b=$('#nb').value.trim();if(!t&&!b)return;notes.unshift({s:$('#ns').value.trim(),t,b});sv('sp_notes',notes);$('#nti').value=$('#nb').value='';drawN()};
+
+// النسخة الاحتياطية
+const KEYS=['sp_subj','sp_cards','sp_tasks','sp_done','sp_plan','sp_notes'];
+$('#bx').onclick=async()=>{
+  const o={v:1};KEYS.forEach(k=>o[k]=ld(k,null));
+  const data=JSON.stringify(o),fn='study-backup-'+tdy()+'.json';
+  try{if(window.claude){const d=await claude.use('downloads');if(d){await d.save({filename:fn,data});return}}}catch(e){return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();a.remove();
+};
+$('#bi').onclick=()=>$('#bf').click();
+$('#bf').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const o=JSON.parse(r.result);if(!o||typeof o!=='object')throw 0;
+    KEYS.forEach(k=>{if(o[k]!=null)sv(k,o[k])});
+    subj=ld('sp_subj',[]);cards=ld('sp_cards',[]);tasks=ld('sp_tasks',[]);done=ld('sp_done',{});plan=ld('sp_plan',[]);notes=ld('sp_notes',[]);
+    ci=0;saveS();drawC();drawK();drawPl();drawN();showT();$('#bm').textContent='تم استرجاع بياناتك ✅';
+  }catch(x){$('#bm').textContent='الملف مش صالح'}};
+  r.readAsText(f);e.target.value='';
+};
+
+showT();drawC();drawK();saveS();drawPl();drawN();
+</script>
+</body>
+</html>
